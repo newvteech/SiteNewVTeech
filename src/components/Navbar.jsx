@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Logo from './Logo.jsx';
 import { nav, projects, team } from '../data/content.js';
 
@@ -6,8 +7,27 @@ const available = { projetos: projects.items.length > 0, equipe: team.members.le
 const items = nav.filter((i) => !i.needs || available[i.needs]);
 
 export default function Navbar() {
+  const [hidden, setHidden] = useState(false);
+
+  // menu inteligente: some ao rolar para baixo, volta ao rolar para cima
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      setHidden(y > 140 && y > lastY + 4);
+      if (Math.abs(y - lastY) > 4) lastY = y;
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="nav-wrap">
+    <header className={hidden ? 'nav-wrap nav-hidden' : 'nav-wrap'}>
       <div className="navbar">
         <Logo />
         <nav>
