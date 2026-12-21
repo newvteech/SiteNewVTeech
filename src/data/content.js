@@ -7,46 +7,46 @@ import { safeUrl } from '../lib/safeUrl.js';
 const cfg = (typeof window !== 'undefined' && window.NEWV_CONFIG) || {};
 
 export const nav = [
-  { label: 'Como funciona', href: '#servicos' },
+  { label: 'Soluções', href: '#servicos' },
   { label: 'Projetos', href: '#projetos', needs: 'projetos' },
   { label: 'Quem somos', href: '#equipe', needs: 'equipe' },
   { label: 'Contato', href: '#contato' },
 ];
 
 export const hero = {
-  badgePill: 'WhatsApp',
-  badgeText: 'Automação de atendimento para pequenas empresas',
-  titleTop: 'Seu WhatsApp atendendo,',
-  titleAccent: 'mesmo quando sua equipe não pode.',
+  badgePill: 'Software sob medida',
+  badgeText: 'Sistemas, sites e automações para pequenas empresas',
+  titleTop: 'Sistemas, sites e automações',
+  titleAccent: 'para sua empresa sem retrabalho.',
   lead:
-    'A NewV automatiza respostas, triagem e agendamentos no WhatsApp da sua empresa. O que é repetitivo, o robô resolve. O que precisa de gente chega para a pessoa certa, com o histórico da conversa.',
+    'A NewV cria soluções sob medida para organizar processos, registrar informações, atender clientes e eliminar tarefas manuais. Começamos pelo problema da sua operação e construímos a ferramenta certa para resolvê-lo.',
   primaryCta: { label: 'Quero o diagnóstico grátis', href: '#diagnostico' },
-  secondaryCta: { label: 'Ver como funciona', href: '#servicos' },
+  secondaryCta: { label: 'Ver soluções', href: '#servicos' },
   hint: 'Passe o mouse e clique na nuvem',
   hintTouch: 'Toque na nuvem',
 };
 
-export const stack = ['WhatsApp', 'n8n', 'Java', 'Spring Boot', 'PostgreSQL', 'APIs REST', 'IA open source'];
+export const stack = ['Sistemas sob medida', 'Sites profissionais', 'Automação de processos', 'Cadastros e registros', 'Agendamentos', 'Integrações', 'Painéis e relatórios'];
 
 export const services = {
-  eyebrow: 'Como funciona',
-  title: ['O que ', 'automatizamos'],
-  sub: 'Começamos pelo que mais toma tempo da sua equipe no WhatsApp.',
+  eyebrow: 'Soluções',
+  title: ['O que ', 'construímos'],
+  sub: 'Tecnologia aplicada ao problema certo: menos planilha, menos retrabalho e mais controle da operação.',
   items: [
-    { icon: 'chat', title: 'Respostas automáticas', text: 'Horários, preços, endereço, status do pedido: as perguntas que se repetem são respondidas na hora, a qualquer momento.' },
-    { icon: 'route', title: 'Triagem e encaminhamento', text: 'O atendimento identifica o assunto e passa a conversa para o setor ou a pessoa certa, sem o cliente repetir tudo.' },
-    { icon: 'calendar', title: 'Agendamentos e lembretes', text: 'Marca, confirma e lembra horários automaticamente, com menos idas e vindas de mensagens.' },
-    { icon: 'plug', title: 'Ligado aos seus sistemas', text: 'Planilha, agenda, CRM ou sistema próprio: os dados da conversa vão para onde sua equipe já trabalha.' },
+    { icon: 'code', title: 'Sistemas sob medida', text: 'Cadastros, registros, agendamentos, controles internos e painéis feitos para a rotina da sua empresa, sem depender de planilhas confusas.' },
+    { icon: 'layout', title: 'Sites profissionais', text: 'Sites e landing pages que apresentam sua empresa com clareza, transmitem confiança e facilitam o contato de novos clientes.' },
+    { icon: 'flow', title: 'Automação de processos', text: 'Eliminamos tarefas repetitivas e conectamos etapas da operação, incluindo atendimento e notificações pelo WhatsApp quando fizer sentido.' },
+    { icon: 'plug', title: 'Integrações e relatórios', text: 'Ligamos ferramentas, organizamos os dados e criamos painéis para você acompanhar a operação sem montar relatório na mão.' },
   ],
 };
 
 export const diagnostic = {
   eyebrow: 'Diagnóstico gratuito',
-  title: ['30 minutos para descobrir ', 'onde seu atendimento perde tempo'],
+  title: ['30 minutos para descobrir ', 'onde sua operação perde tempo'],
   sub: 'Uma conversa por vídeo ou pelo WhatsApp, sem custo e sem compromisso.',
   bullets: [
-    'Mapeamos as perguntas que mais se repetem no seu WhatsApp.',
-    'Mostramos o que dá para automatizar e o que deve continuar com uma pessoa.',
+    'Mapeamos o processo que hoje gera atraso, erro ou retrabalho.',
+    'Mostramos se a solução é um sistema, um site, uma automação ou uma combinação deles.',
     'Você sai com os próximos passos claros, contratando a NewV ou não.',
   ],
   cta: 'Agendar meu diagnóstico',
@@ -55,20 +55,20 @@ export const diagnostic = {
 
 export const process = {
   eyebrow: 'Processo',
-  title: ['Do diagnóstico ', 'ao atendimento no ar'],
-  sub: 'Etapas curtas e claras, do primeiro contato ao robô funcionando no seu número.',
+  title: ['Do diagnóstico ', 'à solução no ar'],
+  sub: 'Etapas curtas e claras, do primeiro contato à ferramenta funcionando na rotina da sua equipe.',
   steps: [
-    { title: 'Diagnóstico', text: 'Em 30 minutos, mapeamos as conversas que mais se repetem no seu WhatsApp.' },
-    { title: 'Protótipo', text: 'Montamos uma versão de teste com os seus casos reais para você experimentar.' },
-    { title: 'Implantação', text: 'Colocamos no ar no seu número e mostramos para sua equipe como acompanhar.' },
-    { title: 'Ajustes', text: 'Refinamos as respostas com base nas conversas reais das primeiras semanas.' },
+    { title: 'Diagnóstico', text: 'Em 30 minutos, entendemos o problema, o processo atual e o resultado que você precisa alcançar.' },
+    { title: 'Proposta e protótipo', text: 'Definimos escopo, prazo e investimento e validamos a solução antes de construir tudo.' },
+    { title: 'Desenvolvimento', text: 'Construímos por etapas, com acompanhamento e validação de quem vai usar no dia a dia.' },
+    { title: 'Implantação e ajustes', text: 'Colocamos no ar, orientamos sua equipe e refinamos com base no uso real.' },
   ],
 };
 
 export const projects = {
   eyebrow: 'Projetos',
   title: ['Veja ', 'funcionando'],
-  sub: 'Demonstrações reais do que construímos.',
+  sub: 'Demonstrações dos tipos de solução que construímos.',
   items: Array.isArray(cfg.projetos)
     ? cfg.projetos
         .filter((p) => p && p.titulo)
@@ -78,7 +78,7 @@ export const projects = {
 
 export const team = {
   eyebrow: 'Quem somos',
-  title: ['Quem vai cuidar ', 'do seu atendimento'],
+  title: ['Quem vai construir ', 'a sua solução'],
   sub: 'Sem intermediários: você fala direto com quem constrói.',
   members: Array.isArray(cfg.equipe)
     ? cfg.equipe
@@ -92,8 +92,8 @@ export const differentials = {
   title: ['Por que a ', 'NewV'],
   sub: 'Somos pequenos de propósito, e isso significa atenção real a cada cliente.',
   items: [
-    { title: 'Uma pessoa sempre no controle', text: 'O robô cuida do repetitivo. Quando o assunto pede atenção humana, a conversa vai para sua equipe.' },
-    { title: 'Direto com quem constrói', text: 'Sem camadas de atendimento. Você fala com quem desenvolve a sua automação.' },
+    { title: 'Problema antes da tecnologia', text: 'Não empurramos uma ferramenta pronta. Primeiro entendemos a dor e só então definimos a solução.' },
+    { title: 'Direto com quem constrói', text: 'Sem camadas de atendimento. Você fala com quem desenvolve o seu sistema, site ou automação.' },
     { title: 'Transparência total', text: 'Custo, prazo e limitações claros desde a primeira conversa.' },
   ],
 };
@@ -101,7 +101,7 @@ export const differentials = {
 export const contact = {
   eyebrow: 'Contato',
   title: ['Vamos ', 'conversar?'],
-  sub: 'Conte como é o atendimento da sua empresa hoje. Respondemos pessoalmente.',
+  sub: 'Conte qual processo hoje toma tempo, gera erro ou trava o crescimento da sua empresa. Respondemos pessoalmente.',
 };
 
 // Dados da empresa para o aviso de privacidade (preencher quando tiverem CNPJ).
@@ -118,7 +118,7 @@ const configured = cfg.whatsapp || '';
 export const whatsapp = {
   number: configured || '',
   display: 'WhatsApp da NewV',
-  greeting: 'Olá, NewV! Vim pelo site e quero saber mais sobre a automação do atendimento no WhatsApp.',
+  greeting: 'Olá, NewV! Vim pelo site e quero conversar sobre um sistema, site ou automação para minha empresa.',
 };
 
 // Instagram da NewV. O link fica em index.html (window.NEWV_CONFIG.instagram).

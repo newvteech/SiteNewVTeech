@@ -4,7 +4,7 @@ export default function TechMarquee() {
   const items = [...stack, ...stack]; // duplicado para o loop contínuo
   return (
     <div className="strip reveal from-right">
-      <p>Construído com tecnologias sólidas e abertas</p>
+      <p>Soluções para organizar, atender e crescer</p>
       <div className="marquee">
         <div className="track">
           {items.map((name, i) => (

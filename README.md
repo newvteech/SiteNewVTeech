@@ -1,6 +1,6 @@
 # NewV — Site institucional
 
-Site da NewV: automação de atendimento no WhatsApp para pequenas empresas.
+Site da NewV: sistemas sob medida, sites e automações para pequenas empresas.
 Feito com **React + Vite** e nuvens 3D em **Three.js**. Tudo open source e gratuito.
 
 ---
@@ -175,7 +175,7 @@ newv-site/
 │       ├── Hero.jsx, CloudScene.jsx, CloudSky.jsx   # topo e nuvens
 │       ├── Services.jsx         # o que automatizamos
 │       ├── Diagnostic.jsx       # diagnóstico gratuito de 30 minutos
-│       ├── Process.jsx          # do diagnóstico ao atendimento no ar
+│       ├── Process.jsx          # do diagnóstico à solução no ar
 │       ├── Projects.jsx         # projetos (vem do NEWV_CONFIG)
 │       ├── Differentials.jsx    # por que a NewV
 │       ├── Team.jsx             # quem somos (vem do NEWV_CONFIG)
