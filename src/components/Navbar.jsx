@@ -15,8 +15,10 @@ export default function Navbar() {
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
-      setHidden(y > 140 && y > lastY + 4);
-      if (Math.abs(y - lastY) > 4) lastY = y;
+      if (y <= 140) setHidden(false);
+      else if (y > lastY + 2) setHidden(true);
+      else if (y < lastY - 2) setHidden(false);
+      if (Math.abs(y - lastY) > 2) lastY = y;
       ticking = false;
     };
     const onScroll = () => {
