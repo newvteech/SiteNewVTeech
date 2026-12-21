@@ -111,6 +111,8 @@ export default function InstagramButton({ label = true, className = '' }) {
   useEffect(() => { getGlyphImage(); }, []);
 
   const onClick = (e) => {
+    // Ctrl/Cmd/clique do meio: deixa o navegador abrir a nova aba normalmente.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     e.preventDefault();
     if (state === 'boom') return;
     const rect = ref.current.querySelector('svg').getBoundingClientRect();
@@ -121,8 +123,10 @@ export default function InstagramButton({ label = true, className = '' }) {
     const delay = reduce ? 0 : 520;
     setTimeout(() => {
       if (instagram.url) {
-        const win = window.open(instagram.url, '_blank', 'noopener');
-        if (!win) window.location.href = instagram.url;
+        // Sem 'noopener' aqui: com ele, window.open retorna null mesmo quando
+        // a aba abre, e o fallback antigo navegava a aba atual também.
+        const win = window.open(instagram.url, '_blank');
+        if (win) win.opener = null;
         setTimeout(() => setState(''), 700);
       } else {
         setState('soon');
