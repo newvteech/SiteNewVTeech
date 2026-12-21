@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import SectionHeader from './SectionHeader.jsx';
-import { contact, instagram, whatsapp } from '../data/content.js';
+import { contact, whatsapp } from '../data/content.js';
 import { hasWhatsapp as hasNumber, waLink } from '../lib/whatsapp.js';
 import { openPrivacy } from './Privacy.jsx';
 import InstagramButton from './InstagramButton.jsx';
