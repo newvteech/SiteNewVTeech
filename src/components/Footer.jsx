@@ -20,11 +20,11 @@ export default function Footer() {
           aria-pressed={lite}
           title="Reduz as animações para celulares mais simples"
         >
-          Modo leve: {lite ? 'ligado' : 'desligado'}
+          Modo leve:{' '}{lite ? 'ligado' : 'desligado'}
           {lite && auto ? ' (automático)' : ''}
         </button>
       </div>
-      <p>© {new Date().getFullYear()} NewV · Feito por quem entende o problema antes de escrever a primeira linha de código.</p>
+      <p>©{' '}{new Date().getFullYear()}{' '}NewV · Feito por quem entende o problema antes de escrever a primeira linha de código.</p>
     </footer>
   );
 }

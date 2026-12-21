@@ -8,10 +8,12 @@ export const waLink = (text) => {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 };
 
-// Abre o WhatsApp numa nova aba; se o navegador bloquear, abre na mesma aba.
+// Abre o WhatsApp numa nova aba. Não usar 'noopener' nem fallback para a
+// mesma aba: com 'noopener', window.open retorna null mesmo quando a aba
+// abre, e o fallback navegava a aba atual também (abertura duplicada).
 export function openWhatsapp(text) {
   const link = waLink(text);
-  const win = window.open(link, '_blank', 'noopener');
-  if (!win) window.location.href = link;
+  const win = window.open(link, '_blank');
+  if (win) win.opener = null;
   return link;
 }

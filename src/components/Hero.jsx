@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
-import CloudScene from './CloudScene.jsx';
-import CloudSky from './CloudSky.jsx';
+import { Suspense, lazy, useEffect, useRef } from 'react';
+
+const CloudScene = lazy(() => import('./CloudScene.jsx'));
+const CloudSky = lazy(() => import('./CloudSky.jsx'));
 import { usePerf } from '../hooks/usePerf.js';
 import { hero } from '../data/content.js';
 
@@ -26,7 +27,11 @@ export default function Hero() {
 
   return (
     <section className="hero" id="topo">
-      {!lite && <CloudSky />}
+      {!lite && (
+        <Suspense fallback={null}>
+          <CloudSky />
+        </Suspense>
+      )}
       <div className="hero-copy" ref={copyRef}>
         <div className="badge">
           <span className="pill">{hero.badgePill}</span> {hero.badgeText}
@@ -48,7 +53,9 @@ export default function Hero() {
       </div>
 
       <div className="hero-visual">
-        <CloudScene key={lite ? 'leve' : 'completo'} lite={lite} />
+        <Suspense fallback={<div className="cloud-scene no-webgl" aria-hidden="true" />}>
+          <CloudScene key={lite ? 'leve' : 'completo'} lite={lite} />
+        </Suspense>
         <p className="cloud-hint">
           <span className="hint-mouse">{hero.hint}</span>
           <span className="hint-touch">{hero.hintTouch}</span>
