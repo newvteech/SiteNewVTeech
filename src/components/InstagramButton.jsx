@@ -111,30 +111,24 @@ export default function InstagramButton({ label = true, className = '' }) {
   useEffect(() => { getGlyphImage(); }, []);
 
   const onClick = (e) => {
-    // Ctrl/Cmd/clique do meio: deixa o navegador abrir a nova aba normalmente.
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault();
-    if (state === 'boom') return;
-    const rect = ref.current.querySelector('svg').getBoundingClientRect();
-    const reduce = prefersReducedMotion();
-    if (!reduce) explode(rect);
+    if (!instagram.url) {
+      e.preventDefault();
+      if (state === 'boom') return;
+      const rect = ref.current.querySelector('svg').getBoundingClientRect();
+      if (!prefersReducedMotion()) explode(rect);
+      setState('soon');
+      setTimeout(() => setState(''), 2200);
+      return;
+    }
+    // Com URL configurada, quem abre a nova aba é o próprio link
+    // (target="_blank"). Não usar window.open aqui: em alguns navegadores
+    // ele abre uma aba e o clique ainda navega a aba atual, duplicando.
+    if (state !== 'boom' && !prefersReducedMotion()) {
+      explode(ref.current.querySelector('svg').getBoundingClientRect());
+    }
     setState('boom');
-
-    const delay = reduce ? 0 : 520;
-    setTimeout(() => {
-      if (instagram.url) {
-        // Sem 'noopener' aqui: com ele, window.open retorna null mesmo quando
-        // a aba abre, e o fallback antigo navegava a aba atual também.
-        const win = window.open(instagram.url, '_blank');
-        if (win) win.opener = null;
-        setTimeout(() => setState(''), 700);
-      } else {
-        setState('soon');
-        setTimeout(() => setState(''), 2200);
-      }
-    }, delay);
+    setTimeout(() => setState(''), 1200);
   };
-
   return (
     <a
       ref={ref}
