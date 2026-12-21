@@ -48,6 +48,12 @@ const paths = {
       <path d="M12 17v4" />
     </>
   ),
+  layout: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <path d="M3.5 9h17M8 15h5M8 12.5h8" />
+    </>
+  ),
   check: <polyline points="5 12.5 10 17 19 7.5" />,
   play: <path d="M8 5.5v13l11-6.5z" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
