@@ -15,7 +15,7 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!hasNumber()) {
-      setStatus('O WhatsApp da NewV ainda não foi configurado. Volte em breve!');
+      setStatus('Nosso WhatsApp ainda está sendo configurado. Chama a gente no Instagram @newv.cloud que respondemos por lá.');
       return;
     }
     const text =
@@ -26,8 +26,9 @@ export default function Contact() {
     setSentLink(link);
     setStatus('Abrimos o WhatsApp com sua mensagem pronta. É só tocar em enviar.');
     // abre o WhatsApp (app no celular, WhatsApp Web no computador)
-    const win = window.open(link, '_blank', 'noopener');
-    if (!win) setStatus('Toque no botão abaixo para abrir o WhatsApp com sua mensagem pronta.');
+    const win = window.open(link, '_blank');
+    if (win) win.opener = null;
+    else setStatus('Toque no botão abaixo para abrir o WhatsApp com sua mensagem pronta.');
   };
 
   return (
@@ -47,7 +48,7 @@ export default function Contact() {
           <textarea id="c-msg" rows="4" value={form.message} onChange={update('message')} placeholder="Qual problema você quer resolver?" required />
         </label>
         <button className="btn btn-whatsapp" type="submit">
-          <WhatsIcon /> Enviar pelo WhatsApp <span className="arr">→</span>
+          <WhatsIcon /> {hasNumber() ? 'Enviar pelo WhatsApp' : 'Falar com a NewV'} <span className="arr">→</span>
         </button>
         {sentLink && (
           <a className="wa-fallback" href={sentLink} target="_blank" rel="noopener noreferrer">

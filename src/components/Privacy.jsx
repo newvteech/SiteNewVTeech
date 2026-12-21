@@ -54,8 +54,7 @@ export default function Privacy() {
           <dt>Cookies e rastreamento</dt>
           <dd>
             Este site não usa cookies de rastreamento nem ferramentas de análise. Ele guarda no seu
-            navegador apenas a preferência de “modo leve”, se você mudar. Vídeos do YouTube só
-            carregam quando você clica para assistir.
+            navegador apenas a preferência de “modo leve”, se você mudar.
           </dd>
           <dt>Seus direitos</dt>
           <dd>
@@ -68,7 +67,7 @@ export default function Privacy() {
             {company.cnpj ? ` · CNPJ ${company.cnpj}` : ''}
           </dd>
         </dl>
-        <p className="privacy-date">Última atualização: novembro de 2026.</p>
+        <p className="privacy-date">Última atualização: dezembro de 2026.</p>
       </div>
     </dialog>
   );

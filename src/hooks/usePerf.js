@@ -37,8 +37,16 @@ let state = {
   auto: false, // ligado automaticamente por estar lento
 };
 
+function reflectLite() {
+  if (typeof document !== 'undefined') {
+    document.body.classList.toggle('newv-lite', Boolean(state.lite));
+  }
+}
+reflectLite();
+
 function set(next) {
   state = { ...state, ...next };
+  reflectLite();
   listeners.forEach((l) => l());
 }
 

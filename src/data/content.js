@@ -8,6 +8,8 @@ const cfg = (typeof window !== 'undefined' && window.NEWV_CONFIG) || {};
 
 export const nav = [
   { label: 'Soluções', href: '#servicos' },
+  { label: 'Diagnóstico', href: '#diagnostico' },
+  { label: 'Processo', href: '#processo' },
   { label: 'Projetos', href: '#projetos', needs: 'projetos' },
   { label: 'Quem somos', href: '#equipe', needs: 'equipe' },
   { label: 'Contato', href: '#contato' },

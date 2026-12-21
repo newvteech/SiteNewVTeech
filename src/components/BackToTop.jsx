@@ -42,6 +42,7 @@ export default function BackToTop() {
   }, []);
 
   const goTop = () => {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
     if (prefersReducedMotion()) {
       window.scrollTo({ top: 0 });
       return;
